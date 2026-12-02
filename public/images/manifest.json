@@ -1,0 +1,50 @@
+{
+  "hero": {
+    "src": "/images/hero-airport-apron.jpg",
+    "alt": "Wide-body aircraft lined up on a sunlit airport apron",
+    "height": 777,
+    "width": 1280,
+    "placeholder": true,
+    "source": "Pixabay",
+    "pixabayId": 7359232,
+    "pageUrl": "https://pixabay.com/photos/airplane-wait-apron-aviation-7359232/",
+    "author": "穿着拖鞋一路小跑",
+    "query": "airplane tarmac"
+  },
+  "airImport": {
+    "src": "/images/air-import-jet-engine.jpg",
+    "alt": "Close-up of a jet engine on an aircraft parked at the airport",
+    "height": 853,
+    "width": 1280,
+    "placeholder": true,
+    "source": "Pixabay",
+    "pixabayId": 4721671,
+    "pageUrl": "https://pixabay.com/photos/jet-engine-aviation-aircraft-plane-4721671/",
+    "author": "dayamay",
+    "query": "airport apron aircraft"
+  },
+  "seaFreight": {
+    "src": "/images/sea-freight-container-ship.jpg",
+    "alt": "Container ship loaded with stacked containers sailing in open water",
+    "height": 853,
+    "width": 1280,
+    "placeholder": true,
+    "source": "Pixabay",
+    "pixabayId": 6631117,
+    "pageUrl": "https://pixabay.com/photos/container-ship-container-transport-6631117/",
+    "author": "dendoktoor",
+    "query": "container port"
+  },
+  "warehouse": {
+    "src": "/images/warehouse-aerial.jpg",
+    "alt": "Aerial view of a distribution warehouse with trailers at the loading bays",
+    "height": 853,
+    "width": 1280,
+    "placeholder": true,
+    "source": "Pixabay",
+    "pixabayId": 4408573,
+    "pageUrl": "https://pixabay.com/photos/production-facility-logistic-4408573/",
+    "author": "marcinjozwiak",
+    "query": "warehouse logistics"
+  }
+}
