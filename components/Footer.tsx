@@ -53,6 +53,9 @@ export function Footer() {
         <p>
           © {year} {site.legalName}. Company no. {site.registration}.
         </p>
+        <p>
+          <Link href="/privacy">Privacy notice</Link>
+        </p>
       </div>
     </footer>
   );

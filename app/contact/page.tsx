@@ -39,6 +39,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Sear
         eyebrow="Contact"
         title="Request a quote"
         lede="Tell us about the shipment and we'll reply by email. Rather talk it through? Call us."
+        compact
       />
 
       <section className="section section--flush-top" aria-label="Quote request and contact details">
@@ -82,6 +83,16 @@ export default async function ContactPage({ searchParams }: { searchParams: Sear
             </dl>
           </aside>
           <MapPlaceholder />
+          <section className="next-card" aria-labelledby="next-steps-title">
+            <h2 id="next-steps-title" className="next-card__title">
+              What happens next
+            </h2>
+            <ol className="next-card__steps">
+              <li>We review your request and look at the routes and options.</li>
+              <li>We reply by email with a quote, or with any questions we need answered first.</li>
+              <li>Once you confirm, we book the shipment and keep you updated until delivery.</li>
+            </ol>
+          </section>
           </div>
         </div>
       </section>

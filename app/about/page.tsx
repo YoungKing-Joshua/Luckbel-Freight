@@ -57,7 +57,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section section--tint" aria-labelledby="facts-title">
+      <section className="section section--tint section--compact" aria-labelledby="facts-title">
         <div className="container">
           <h2 id="facts-title" className="h2">
             At a glance
@@ -83,7 +83,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="principles-title">
+      <section className="section section--compact-bottom" aria-labelledby="principles-title">
         <div className="container">
           <div className="section-head">
             <h2 id="principles-title" className="h2">

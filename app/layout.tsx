@@ -35,7 +35,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     // data-scroll-behavior lets Next.js turn smooth scrolling off during route
     // changes (globals.css sets scroll-behavior: smooth for in-page links).
-    <html lang="en" className={sans.variable} data-scroll-behavior="smooth">
+    // suppressHydrationWarning: browser extensions add attributes such as
+    // dir="ltr" to <html> before React hydrates. It applies to this element's
+    // own attributes only; mismatches deeper in the tree are still reported.
+    <html lang="en" className={sans.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
         <a href="#main" className="skip-link">
           Skip to content

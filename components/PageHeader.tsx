@@ -10,10 +10,12 @@ type Props = {
   image?: ImageSlot;
   /** object-position for the banner crop. */
   imagePosition?: string;
+  /** Text header with less space below, for pages where the content should start sooner. */
+  compact?: boolean;
 };
 
 /** Inner-page intro: a short tinted photo banner, or calm text on light blue. */
-export function PageHeader({ eyebrow, title, lede, id = "page-title", image, imagePosition }: Props) {
+export function PageHeader({ eyebrow, title, lede, id = "page-title", image, imagePosition, compact }: Props) {
   if (image) {
     return (
       <section className="page-banner" aria-labelledby={id}>
@@ -32,7 +34,7 @@ export function PageHeader({ eyebrow, title, lede, id = "page-title", image, ima
   }
 
   return (
-    <section className="page-header" aria-labelledby={id}>
+    <section className={`page-header ${compact ? "page-header--compact" : ""}`} aria-labelledby={id}>
       <div className="container">
         <p className="eyebrow">{eyebrow}</p>
         <h1 id={id} className="h1">

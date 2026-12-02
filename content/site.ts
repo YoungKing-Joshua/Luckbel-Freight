@@ -42,6 +42,16 @@ export const site = {
 
   /** Company registration details shown in the footer. */
   registration: "[COMPANY REGISTRATION NUMBER]",
+
+  // ── Privacy notice (app/privacy/page.tsx) ───────────────────────────────
+  privacy: {
+    lastUpdated: "[DATE LAST UPDATED]",
+    /** How long quote requests are kept when no shipment goes ahead. */
+    retention: "[RETENTION PERIOD, e.g. 12 months]",
+    /** The service that delivers form emails (see lib/email.ts). */
+    emailProvider: "[EMAIL PROVIDER]",
+    hostingProvider: "[WEBSITE HOSTING PROVIDER]",
+  },
 } as const;
 
 /** True while a value is still a bracketed placeholder. */

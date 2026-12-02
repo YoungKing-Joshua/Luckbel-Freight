@@ -755,6 +755,15 @@ address span {
   padding-top: 0;
 }
 
+/* Bands that carry less content than a full section. */
+.section--compact {
+  padding-block: clamp(48px, 6vw, 80px);
+}
+
+.section--compact-bottom {
+  padding-bottom: clamp(40px, 5vw, 64px);
+}
+
 .section--tint {
   background: var(--blue-50);
   border-radius: var(--radius-lg);
@@ -1041,6 +1050,15 @@ address span {
   margin-top: 20px;
 }
 
+.page-header--compact {
+  padding-bottom: clamp(28px, 3.5vw, 44px);
+  margin-bottom: 0;
+}
+
+.page-header.page-header--compact + .section {
+  padding-top: clamp(8px, 1.5vw, 20px);
+}
+
 /* ---------- Page banner (inner pages with a photo) ---------- */
 
 .page-banner {
@@ -1321,6 +1339,52 @@ address span {
   }
 }
 
+/* ---------- Long-form text (Privacy) ---------- */
+
+.prose {
+  max-width: 720px;
+}
+
+.prose h2 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  margin: 40px 0 12px;
+}
+
+.prose p,
+.prose ul {
+  color: var(--navy-600);
+}
+
+.prose p + p,
+.prose ul + p,
+.prose p + ul {
+  margin-top: 12px;
+}
+
+.prose ul {
+  padding-left: 1.25em;
+  display: grid;
+  gap: 6px;
+}
+
+.prose strong {
+  color: var(--navy-900);
+  font-weight: 600;
+}
+
+.prose__meta {
+  font-size: 0.9rem;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.prose .prose__back {
+  margin-top: 40px;
+}
+
 /* ---------- Contact page ---------- */
 
 .contact-grid {
@@ -1335,12 +1399,50 @@ address span {
   gap: 20px;
 }
 
-/* Keep the details in view beside the long form, where the screen is tall enough. */
-@media (min-width: 961px) and (min-height: 820px) {
-  .contact-grid__side {
-    position: sticky;
-    top: 110px;
-  }
+.next-card {
+  border-radius: var(--radius-lg);
+  background: var(--blue-50);
+  border: 1px solid var(--blue-100);
+  padding: 24px 26px 26px;
+}
+
+.next-card__title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.next-card__steps {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  counter-reset: next;
+}
+
+.next-card__steps li {
+  counter-increment: next;
+  position: relative;
+  padding-left: 38px;
+  font-size: 0.95rem;
+  color: var(--navy-600);
+}
+
+.next-card__steps li::before {
+  content: counter(next);
+  position: absolute;
+  left: 0;
+  top: 0.05em;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--blue-200);
+  color: var(--blue-700);
+  font-size: 0.8rem;
+  font-weight: 600;
 }
 
 .map-card {
@@ -1452,6 +1554,9 @@ address span {
   .contact-grid__side {
     grid-template-columns: 1fr 1fr;
     align-items: start;
+  }
+  .next-card {
+    grid-column: 1 / -1;
   }
 }
 

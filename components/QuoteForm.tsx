@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 import {
   SERVICE_OPTIONS,
@@ -226,7 +227,9 @@ export function QuoteForm({ initial }: { initial?: Partial<QuoteRequest> }) {
         <button type="submit" className="btn btn--accent btn--lg" disabled={status === "sending"}>
           {status === "sending" ? "Sending…" : "Send quote request"}
         </button>
-        <p className="quote-form__privacy">We use these details only to reply to your request.</p>
+        <p className="quote-form__privacy">
+          We use these details only to reply to your request. See our <Link href="/privacy">privacy notice</Link>.
+        </p>
       </div>
     </form>
   );
