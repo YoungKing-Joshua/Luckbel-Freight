@@ -9,6 +9,8 @@ type Props = {
   priority?: boolean;
   /** Override alt text for this usage (keep it meaningful). */
   alt?: string;
+  /** CSS object-position, to keep the subject in frame for this crop. */
+  position?: string;
 };
 
 /**
@@ -16,7 +18,7 @@ type Props = {
  * aspect ratio so every slot is cropped consistently.
  * In development, placeholder photos get a small label so they're easy to spot.
  */
-export function Photo({ slot, sizes, className, priority, alt }: Props) {
+export function Photo({ slot, sizes, className, priority, alt, position }: Props) {
   const img = getImage(slot);
   return (
     <>
@@ -27,7 +29,7 @@ export function Photo({ slot, sizes, className, priority, alt }: Props) {
         sizes={sizes}
         priority={priority}
         className={className}
-        style={{ objectFit: "cover" }}
+        style={{ objectFit: "cover", objectPosition: position }}
       />
       {img.placeholder && process.env.NODE_ENV !== "production" ? (
         <span className="placeholder-flag" aria-hidden="true">

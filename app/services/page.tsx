@@ -3,7 +3,6 @@ import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { Photo } from "@/components/Photo";
 import { services } from "@/content/site";
-import type { ImageSlot } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -11,18 +10,41 @@ export const metadata: Metadata = {
     "Air import, air export and sea freight from LuckBel Limited: booking, documentation, customs clearance coordination and delivery.",
 };
 
-const media: Partial<Record<string, ImageSlot>> = {
-  "air-import": "airImport",
-  "sea-freight": "seaFreight",
-};
+type Service = (typeof services)[number];
+
+/** Shared text block for each service: tag, title, summary, inclusions, quote button. */
+function ServiceBody({ s, featured, onDark }: { s: Service; featured?: boolean; onDark?: boolean }) {
+  return (
+    <>
+      <p className={`tag ${featured ? "" : onDark ? "tag--on-dark" : "tag--muted"}`}>{s.short}</p>
+      <h2 id={`${s.id}-title`} className={featured ? "h1" : "h2"}>
+        {s.name}
+      </h2>
+      <p className={featured ? "lede" : undefined}>{s.summary}</p>
+      <h3 className="list-title">What&apos;s included</h3>
+      <ul className={`check-list ${onDark ? "check-list--on-dark" : ""}`}>
+        {s.includes.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+      <Link href={`/contact?service=${s.id}#quote`} className="btn btn--accent">
+        Request {/^[aeiou]/i.test(s.name) ? "an" : "a"} {s.name.toLowerCase()} quote
+      </Link>
+    </>
+  );
+}
 
 export default function ServicesPage() {
+  const [airImport, airExport, sea] = services;
+
   return (
     <>
       <PageHeader
         eyebrow="Services"
         title="Freight by air and sea, with air import at the core."
         lede="Each service covers the whole journey: booking, documents, transport, clearance and delivery. You get one contact throughout."
+        image="servicesBanner"
+        imagePosition="50% 38%"
       />
 
       <nav aria-label="Services on this page" className="container jump-links">
@@ -33,42 +55,41 @@ export default function ServicesPage() {
         ))}
       </nav>
 
-      {services.map((s, i) => {
-        const slot = media[s.id];
-        const featured = i === 0;
-        return (
-          <section
-            key={s.id}
-            id={s.id}
-            aria-labelledby={`${s.id}-title`}
-            className={`section service-detail ${featured ? "service-detail--feature" : ""}`}
-          >
-            <div className={`container ${slot ? "split" : "service-detail__solo"} ${slot && !featured ? "split--reverse" : ""}`}>
-              {slot ? (
-                <div className={`split__media ${featured ? "split__media--tall" : ""}`}>
-                  <Photo slot={slot} sizes="(min-width: 960px) 45vw, 100vw" />
-                </div>
-              ) : null}
-              <div className="split__body">
-                <p className={`tag ${featured ? "" : "tag--muted"}`}>{s.short}</p>
-                <h2 id={`${s.id}-title`} className={featured ? "h1" : "h2"}>
-                  {s.name}
-                </h2>
-                <p className={featured ? "lede" : undefined}>{s.summary}</p>
-                <h3 className="list-title">What&apos;s included</h3>
-                <ul className="check-list">
-                  {s.includes.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-                <Link href={`/contact?service=${s.id}#quote`} className="btn btn--accent">
-                  Request {/^[aeiou]/i.test(s.name) ? "an" : "a"} {s.name.toLowerCase()} quote
-                </Link>
-              </div>
-            </div>
-          </section>
-        );
-      })}
+      {/* Air import: image left, largest treatment. */}
+      <section id={airImport.id} aria-labelledby={`${airImport.id}-title`} className="section service-detail">
+        <div className="container split">
+          <div className="split__media split__media--tall">
+            <Photo slot="airImport" sizes="(min-width: 860px) 45vw, 100vw" position="62% 40%" />
+          </div>
+          <div className="split__body">
+            <ServiceBody s={airImport} featured />
+          </div>
+        </div>
+      </section>
+
+      {/* Air export: wide photo banner with the text set over it. */}
+      <section id={airExport.id} aria-labelledby={`${airExport.id}-title`} className="service-banner">
+        <div className="service-banner__media">
+          <Photo slot="airExport" sizes="100vw" position="60% 45%" />
+        </div>
+        <div className="container service-banner__inner">
+          <div className="service-banner__body">
+            <ServiceBody s={airExport} onDark />
+          </div>
+        </div>
+      </section>
+
+      {/* Sea freight: image on the opposite side from air import. */}
+      <section id={sea.id} aria-labelledby={`${sea.id}-title`} className="section service-detail">
+        <div className="container split split--reverse">
+          <div className="split__media">
+            <Photo slot="seaFreight" sizes="(min-width: 860px) 45vw, 100vw" />
+          </div>
+          <div className="split__body">
+            <ServiceBody s={sea} />
+          </div>
+        </div>
+      </section>
 
       <section className="section section--tint" aria-labelledby="quote-needs-title">
         <div className="container narrow">

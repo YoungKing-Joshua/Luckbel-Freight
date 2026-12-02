@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MapPlaceholder } from "@/components/MapPlaceholder";
 import { PageHeader } from "@/components/PageHeader";
 import { QuoteForm } from "@/components/QuoteForm";
 import { site } from "@/content/site";
@@ -46,6 +47,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Sear
             <QuoteForm initial={initial} />
           </div>
 
+          <div className="contact-grid__side">
           <aside className="contact-card" aria-labelledby="contact-details-title">
             <h2 id="contact-details-title" className="h3">
               Contact details
@@ -79,6 +81,8 @@ export default async function ContactPage({ searchParams }: { searchParams: Sear
               </div>
             </dl>
           </aside>
+          <MapPlaceholder />
+          </div>
         </div>
       </section>
     </>

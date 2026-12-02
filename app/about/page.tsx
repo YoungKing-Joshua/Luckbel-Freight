@@ -32,6 +32,8 @@ export default function AboutPage() {
         eyebrow="About"
         title="Freight forwarding, done carefully."
         lede={`${site.legalName} arranges air imports, air exports and sea freight from ${facts.baseLocation}.`}
+        image="aboutBanner"
+        imagePosition="50% 40%"
       />
 
       <section className="section" aria-labelledby="story-title">

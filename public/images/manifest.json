@@ -12,16 +12,52 @@
     "query": "airplane tarmac"
   },
   "airImport": {
-    "src": "/images/air-import-jet-engine.jpg",
-    "alt": "Close-up of a jet engine on an aircraft parked at the airport",
+    "src": "/images/air-import-cargo-loading.jpg",
+    "alt": "Air cargo container being loaded from a lift platform into an aircraft's cargo door",
+    "height": 960,
+    "width": 1280,
+    "placeholder": true,
+    "source": "Pixabay",
+    "pixabayId": 352730,
+    "pageUrl": "https://pixabay.com/photos/plane-airline-airport-fly-352730/",
+    "author": "cegoh",
+    "query": "airplane cargo loading"
+  },
+  "airExport": {
+    "src": "/images/air-export-cargo-pallets.jpg",
+    "alt": "Wrapped air-freight pallets on dollies waiting on the apron at an airport cargo terminal",
+    "height": 857,
+    "width": 1280,
+    "placeholder": true,
+    "source": "Pixabay",
+    "pixabayId": 17666,
+    "pageUrl": "https://pixabay.com/photos/freight-package-cargo-air-boxes-17666/",
+    "author": "PublicDomainPictures",
+    "query": "air freight container"
+  },
+  "servicesBanner": {
+    "src": "/images/port-container-cranes.jpg",
+    "alt": "Container cranes at a port quayside against a blue sky",
+    "height": 845,
+    "width": 1280,
+    "placeholder": true,
+    "source": "Pixabay",
+    "pixabayId": 7921948,
+    "pageUrl": "https://pixabay.com/photos/cranes-industry-crane-system-port-7921948/",
+    "author": "wal_172619",
+    "query": "container crane port"
+  },
+  "aboutBanner": {
+    "src": "/images/warehouse-racking.jpg",
+    "alt": "Inside a warehouse with high shelving and goods packed for shipment",
     "height": 853,
     "width": 1280,
     "placeholder": true,
     "source": "Pixabay",
-    "pixabayId": 4721671,
-    "pageUrl": "https://pixabay.com/photos/jet-engine-aviation-aircraft-plane-4721671/",
-    "author": "dayamay",
-    "query": "airport apron aircraft"
+    "pixabayId": 408222,
+    "pageUrl": "https://pixabay.com/photos/high-level-rack-warehouse-range-408222/",
+    "author": "delphinmedia",
+    "query": "warehouse forklift pallets"
   },
   "seaFreight": {
     "src": "/images/sea-freight-container-ship.jpg",

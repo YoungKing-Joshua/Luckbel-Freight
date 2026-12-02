@@ -24,6 +24,7 @@ Requires Node 18.18+ (built with Node 22).
 | Colours, spacing, type | CSS variables at the top of `app/globals.css` |
 | Logo | `components/Logo.tsx` (site), `public/logo.svg` (standalone), `app/icon.svg` (favicon) |
 | Image alt text | `public/images/manifest.json` |
+| Contact page map | `components/MapPlaceholder.tsx`: a drawn stand-in; its directions link appears once the address in `content/site.ts` is filled in. Swap the SVG for a map embed if you want a live map. |
 
 Search `content/site.ts` for `[` to see which placeholders are still unfilled.
 Set `NEXT_PUBLIC_SITE_URL` in production so metadata, sitemap and robots use the real domain.

@@ -33,7 +33,9 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={sans.variable}>
+    // data-scroll-behavior lets Next.js turn smooth scrolling off during route
+    // changes (globals.css sets scroll-behavior: smooth for in-page links).
+    <html lang="en" className={sans.variable} data-scroll-behavior="smooth">
       <body>
         <a href="#main" className="skip-link">
           Skip to content
